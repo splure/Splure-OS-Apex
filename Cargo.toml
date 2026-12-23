@@ -1,0 +1,37 @@
+[package]
+name = "splure-os-apex"
+version = "0.1.0"
+edition = "2021"
+description = "Splure OS Apex"
+repository = "https://github.com/splure/splure-os-apex"
+
+[workspace]
+members = ["crates/*"]
+
+[[bin]]
+name = "SplureOSApex"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+apex-iso = { path = "crates/apex-iso" }
+apex-wizard = { path = "crates/apex-wizard" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+winreg = "0.52"
+rfd = "0.15"
+
+[build-dependencies]
+winresource = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

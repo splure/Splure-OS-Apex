@@ -1,0 +1,28 @@
+[
+  { "id": "Brave.Brave", "name": "Brave", "group": "Browsers" },
+  { "id": "Mozilla.Firefox", "name": "Firefox", "group": "Browsers" },
+  { "id": "Google.Chrome", "name": "Google Chrome", "group": "Browsers" },
+  { "id": "eloston.ungoogled-chromium", "name": "Ungoogled Chromium", "group": "Browsers" },
+
+  { "id": "Valve.Steam", "name": "Steam", "group": "Gaming" },
+  { "id": "Ubisoft.Connect", "name": "Ubisoft Connect", "group": "Gaming", "note": "Rainbow Six Siege" },
+  { "id": "EpicGames.EpicGamesLauncher", "name": "Epic Games Launcher", "group": "Gaming" },
+  { "id": "Discord.Discord", "name": "Discord", "group": "Gaming" },
+  { "id": "Guru3D.Afterburner", "name": "MSI Afterburner", "group": "Gaming" },
+
+  { "id": "OBSProject.OBSStudio", "name": "OBS Studio", "group": "Media" },
+  { "id": "VideoLAN.VLC", "name": "VLC", "group": "Media" },
+  { "id": "Spotify.Spotify", "name": "Spotify", "group": "Media", "silentArgs": "/silent /skip-app-launch", "note": "Spotify's installer may refuse to run as admin; if it fails, install it from spotify.com" },
+
+  { "id": "7zip.7zip", "name": "7-Zip", "group": "Utilities" },
+  { "id": "voidtools.Everything", "name": "Everything", "group": "Utilities" },
+  { "id": "Notepad++.Notepad++", "name": "Notepad++", "group": "Utilities" },
+  { "id": "Microsoft.PowerToys", "name": "PowerToys", "group": "Utilities" },
+
+  { "id": "Microsoft.VCRedist.2015+.x64", "name": "Visual C++ 2015-2022 (x64)", "group": "Runtimes" },
+  { "id": "Microsoft.DotNet.DesktopRuntime.8", "name": ".NET Desktop Runtime 8", "group": "Runtimes" },
+  { "id": "Microsoft.DirectX", "name": "DirectX End-User Runtime", "group": "Runtimes" },
+
+  { "id": "Microsoft.VisualStudioCode", "name": "VS Code", "group": "Development" },
+  { "id": "Git.Git", "name": "Git", "group": "Development" }
+]

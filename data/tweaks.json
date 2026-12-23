@@ -1,0 +1,2218 @@
+[
+  {
+    "id": "power-ultimate",
+    "name": "Ultimate Performance power plan",
+    "description": "Adds the Ultimate Performance plan and makes it active. Off switches back to Balanced.",
+    "category": "Tweaks",
+    "group": "Power & CPU",
+    "default": true,
+    "detect": [
+      {
+        "type": "powershell",
+        "command": "[bool]((powercfg /getactivescheme) -match '99999999-9999-9999-9999-999999999999|e9a42b02-d5df-448d-aa00-03f14749eb61')"
+      }
+    ],
+    "apply": [
+      {
+        "type": "cmd",
+        "command": "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 99999999-9999-9999-9999-999999999999 >nul 2>&1 & powercfg -setactive 99999999-9999-9999-9999-999999999999"
+      }
+    ],
+    "revert": [
+      {
+        "type": "cmd",
+        "command": "powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e"
+      }
+    ]
+  },
+  {
+    "id": "disable-hibernation",
+    "name": "Disable hibernation & Fast Startup",
+    "description": "Frees the hiberfil.sys space and makes every shutdown a real cold boot.",
+    "category": "Tweaks",
+    "group": "Power & CPU",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power",
+        "name": "HibernateEnabled",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "cmd",
+        "command": "powercfg -h off"
+      }
+    ],
+    "revert": [
+      {
+        "type": "cmd",
+        "command": "powercfg -h on"
+      }
+    ]
+  },
+  {
+    "id": "priority-separation",
+    "name": "Foreground priority boost (Win32PrioritySeparation 0x26)",
+    "description": "Short, variable quantums with a boost for the focused app, the usual gaming value.",
+    "category": "Tweaks",
+    "group": "Power & CPU",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+        "name": "Win32PrioritySeparation",
+        "value": 38
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+        "name": "Win32PrioritySeparation",
+        "kind": "DWord",
+        "value": 38
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+        "name": "Win32PrioritySeparation",
+        "kind": "DWord",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "mouse-accel-off",
+    "name": "Disable mouse acceleration",
+    "description": "Turns off Enhance Pointer Precision for 1:1 aim.",
+    "category": "Tweaks",
+    "group": "Input",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseSpeed",
+        "value": "0"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold1",
+        "value": "0"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold2",
+        "value": "0"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseSpeed",
+        "kind": "String",
+        "value": "0"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold1",
+        "kind": "String",
+        "value": "0"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold2",
+        "kind": "String",
+        "value": "0"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseSpeed",
+        "kind": "String",
+        "value": "1"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold1",
+        "kind": "String",
+        "value": "6"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Mouse",
+        "name": "MouseThreshold2",
+        "kind": "String",
+        "value": "10"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "sticky-keys-off",
+    "name": "Disable the Sticky Keys shortcut",
+    "description": "Pressing Shift five times no longer opens the Sticky Keys prompt in games.",
+    "category": "Tweaks",
+    "group": "Input",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\StickyKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "506"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response",
+        "name": "Flags",
+        "kind": "String",
+        "value": "122"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "58"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\StickyKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "506"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response",
+        "name": "Flags",
+        "kind": "String",
+        "value": "122"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "58"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\StickyKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "510"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response",
+        "name": "Flags",
+        "kind": "String",
+        "value": "126"
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys",
+        "name": "Flags",
+        "kind": "String",
+        "value": "62"
+      }
+    ]
+  },
+  {
+    "id": "network-throttling",
+    "name": "Disable network throttling",
+    "description": "Stops Windows limiting non-multimedia network traffic and gives games more CPU time.",
+    "category": "Tweaks",
+    "group": "Network",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "NetworkThrottlingIndex",
+        "value": "0xffffffff"
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "SystemResponsiveness",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "NetworkThrottlingIndex",
+        "kind": "DWord",
+        "value": "0xffffffff"
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "SystemResponsiveness",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "NetworkThrottlingIndex",
+        "kind": "DWord",
+        "value": 10
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "name": "SystemResponsiveness",
+        "kind": "DWord",
+        "value": 20
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "delivery-optimization-off",
+    "name": "Turn off peer-to-peer update sharing",
+    "description": "Windows stops uploading updates to other PCs on the internet.",
+    "category": "Tweaks",
+    "group": "Network",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "name": "DODownloadMode",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "name": "DODownloadMode",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+        "name": "DODownloadMode"
+      }
+    ]
+  },
+  {
+    "id": "game-dvr-off",
+    "name": "Disable Game DVR background recording",
+    "description": "Stops Xbox Game Bar from capturing in the background. Game Bar itself still opens.",
+    "category": "Tweaks",
+    "group": "Gaming",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_Enabled",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+        "name": "AllowGameDVR",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+        "name": "AllowGameDVR",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_Enabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+        "name": "AllowGameDVR"
+      }
+    ]
+  },
+  {
+    "id": "hags-on",
+    "name": "Hardware-accelerated GPU scheduling",
+    "description": "Lets the GPU manage its own memory scheduling. Can lower latency on supported cards and drivers.",
+    "category": "Tweaks",
+    "group": "Gaming",
+    "default": false,
+    "warning": "Needs a recent GPU and driver. If games stutter afterwards, turn it off again.",
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "name": "HwSchMode",
+        "kind": "DWord",
+        "value": 2
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "name": "HwSchMode",
+        "kind": "DWord",
+        "value": 2
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+        "name": "HwSchMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "fullscreen-optimizations-off",
+    "name": "Disable fullscreen optimizations",
+    "description": "Games run in true exclusive fullscreen instead of the borderless compatibility layer.",
+    "category": "Tweaks",
+    "group": "Gaming",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_DXGIHonorFSEWindowsCompatible",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_FSEBehaviorMode",
+        "kind": "DWord",
+        "value": 2
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_HonorUserFSEBehaviorMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_DXGIHonorFSEWindowsCompatible",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_FSEBehaviorMode",
+        "kind": "DWord",
+        "value": 2
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_HonorUserFSEBehaviorMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_DXGIHonorFSEWindowsCompatible"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_FSEBehaviorMode"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\System\\GameConfigStore",
+        "name": "GameDVR_HonorUserFSEBehaviorMode"
+      }
+    ]
+  },
+  {
+    "id": "mpo-off",
+    "name": "Disable Multiplane Overlay",
+    "description": "Works around flicker and stutter some GPUs show with MPO. Leave it on if you have no problems.",
+    "category": "Tweaks",
+    "group": "Gaming",
+    "default": false,
+    "warning": "Only for GPUs with flicker or stutter problems.",
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+        "name": "OverlayTestMode",
+        "kind": "DWord",
+        "value": 5
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+        "name": "OverlayTestMode",
+        "kind": "DWord",
+        "value": 5
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+        "name": "OverlayTestMode"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "sysmain-off",
+    "name": "Disable SysMain (Superfetch)",
+    "description": "Stops RAM prefetching and the disk activity that comes with it. Best on SSDs.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": true,
+    "detect": [
+      {
+        "type": "service",
+        "name": "SysMain",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "service",
+        "name": "SysMain",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop SysMain >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "service",
+        "name": "SysMain",
+        "start": 2
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "search-index-off",
+    "name": "Disable search indexing",
+    "description": "Stops the Windows Search indexer. Start menu search still works, just slower for file contents.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": false,
+    "detect": [
+      {
+        "type": "service",
+        "name": "WSearch",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "service",
+        "name": "WSearch",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop WSearch >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "service",
+        "name": "WSearch",
+        "start": 2
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "background-apps-off",
+    "name": "Block background apps",
+    "description": "Stops Store apps from running in the background.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "name": "LetAppsRunInBackground",
+        "value": 2
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "name": "LetAppsRunInBackground",
+        "kind": "DWord",
+        "value": 2
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "name": "LetAppsRunInBackground"
+      }
+    ]
+  },
+  {
+    "id": "xbox-services-off",
+    "name": "Disable Xbox services",
+    "description": "Stops the Xbox sign-in, save and accessory services. Xbox and Game Pass features stop working.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": false,
+    "warning": "Xbox app, Game Pass and some Store games need these services.",
+    "detect": [
+      {
+        "type": "service",
+        "name": "XblAuthManager",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "service",
+        "name": "XblAuthManager",
+        "start": 4
+      },
+      {
+        "type": "service",
+        "name": "XblGameSave",
+        "start": 4
+      },
+      {
+        "type": "service",
+        "name": "XboxNetApiSvc",
+        "start": 4
+      },
+      {
+        "type": "service",
+        "name": "XboxGipSvc",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop XblAuthManager >nul 2>&1 & sc stop XblGameSave >nul 2>&1 & sc stop XboxNetApiSvc >nul 2>&1 & sc stop XboxGipSvc >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "service",
+        "name": "XblAuthManager",
+        "start": 3
+      },
+      {
+        "type": "service",
+        "name": "XblGameSave",
+        "start": 3
+      },
+      {
+        "type": "service",
+        "name": "XboxNetApiSvc",
+        "start": 3
+      },
+      {
+        "type": "service",
+        "name": "XboxGipSvc",
+        "start": 3
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "maps-service-off",
+    "name": "Disable Maps downloads",
+    "description": "Stops the service that downloads offline maps in the background.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": false,
+    "detect": [
+      {
+        "type": "service",
+        "name": "MapsBroker",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "service",
+        "name": "MapsBroker",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop MapsBroker >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "service",
+        "name": "MapsBroker",
+        "start": 2
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "wer-service-off",
+    "name": "Disable the error reporting service",
+    "description": "Stops WerSvc from running at all.",
+    "category": "Tweaks",
+    "group": "Services",
+    "default": false,
+    "detect": [
+      {
+        "type": "service",
+        "name": "WerSvc",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "service",
+        "name": "WerSvc",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop WerSvc >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "service",
+        "name": "WerSvc",
+        "start": 3
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "telemetry-off",
+    "name": "Disable telemetry",
+    "description": "Sets diagnostic data to the minimum and disables the Connected User Experiences service.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "name": "AllowTelemetry",
+        "value": 0
+      },
+      {
+        "type": "service",
+        "name": "DiagTrack",
+        "start": 4
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "name": "AllowTelemetry",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "service",
+        "name": "DiagTrack",
+        "start": 4
+      },
+      {
+        "type": "service",
+        "name": "dmwappushservice",
+        "start": 4
+      },
+      {
+        "type": "cmd",
+        "command": "sc stop DiagTrack >nul 2>&1"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "name": "AllowTelemetry"
+      },
+      {
+        "type": "service",
+        "name": "DiagTrack",
+        "start": 2
+      },
+      {
+        "type": "service",
+        "name": "dmwappushservice",
+        "start": 3
+      }
+    ]
+  },
+  {
+    "id": "advertising-id-off",
+    "name": "Disable advertising ID",
+    "description": "Stops apps using your advertising ID for personalized ads.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "name": "Enabled",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "name": "Enabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+        "name": "Enabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "bing-search-off",
+    "name": "Remove Bing from Start search",
+    "description": "Start menu search only shows local results.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "name": "DisableSearchBoxSuggestions",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "name": "DisableSearchBoxSuggestions",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "name": "DisableSearchBoxSuggestions"
+      }
+    ]
+  },
+  {
+    "id": "activity-history-off",
+    "name": "Disable activity history",
+    "description": "Stops Windows from collecting and syncing your activity history (Timeline).",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "EnableActivityFeed",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "PublishUserActivities",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "UploadUserActivities",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "EnableActivityFeed",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "PublishUserActivities",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "UploadUserActivities",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "EnableActivityFeed"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "PublishUserActivities"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "name": "UploadUserActivities"
+      }
+    ]
+  },
+  {
+    "id": "location-off",
+    "name": "Turn off location tracking",
+    "description": "Blocks Windows and apps from using the device location.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "name": "DisableLocation",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "name": "DisableLocation",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "name": "DisableLocation"
+      }
+    ]
+  },
+  {
+    "id": "feedback-prompts-off",
+    "name": "Stop feedback prompts",
+    "description": "Windows no longer asks for feedback about itself.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+        "name": "NumberOfSIUFInPeriod",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+        "name": "NumberOfSIUFInPeriod",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+        "name": "NumberOfSIUFInPeriod"
+      }
+    ]
+  },
+  {
+    "id": "tailored-experiences-off",
+    "name": "Disable tailored experiences",
+    "description": "Stops Microsoft from using diagnostic data to suggest tips and ads.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "name": "TailoredExperiencesWithDiagnosticDataEnabled"
+      }
+    ]
+  },
+  {
+    "id": "ceip-off",
+    "name": "Opt out of the Customer Experience program",
+    "description": "Turns off the Customer Experience Improvement Program data upload.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows",
+        "name": "CEIPEnable",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows",
+        "name": "CEIPEnable",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SQMClient\\Windows",
+        "name": "CEIPEnable"
+      }
+    ]
+  },
+  {
+    "id": "error-reporting-off",
+    "name": "Disable Windows Error Reporting",
+    "description": "Stops crash reports being prepared and sent to Microsoft.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "name": "Disabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "name": "Disabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "name": "Disabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "suggested-content-off",
+    "name": "Remove suggestions and silent app installs",
+    "description": "Turns off Start and Settings suggestions, lock screen tips and apps that install themselves.",
+    "category": "Tweaks",
+    "group": "Privacy",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SystemPaneSuggestionsEnabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338388Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338389Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353694Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353696Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SilentInstalledAppsEnabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SystemPaneSuggestionsEnabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338388Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338389Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353694Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353696Enabled",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SilentInstalledAppsEnabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SystemPaneSuggestionsEnabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338388Enabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-338389Enabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353694Enabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SubscribedContent-353696Enabled",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "name": "SilentInstalledAppsEnabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "defender-on",
+    "name": "Microsoft Defender",
+    "description": "On restores Microsoft Defender, SmartScreen and Windows Security. Off disables them like the playbook does. Takes effect after a restart.",
+    "category": "Tweaks",
+    "group": "Security",
+    "default": false,
+    "canRevert": true,
+    "requiresRestart": true,
+    "warning": "This turns Microsoft Defender, SmartScreen and Windows Security back on. Real-time scanning costs some performance. Switch it off again to disable them (needs Tamper Protection off first).",
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend",
+        "name": "Start",
+        "value": 2
+      },
+      {
+        "type": "registryMissing",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+        "name": "DisableAntiSpyware"
+      },
+      {
+        "type": "registryMissing",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection",
+        "name": "DisableRealtimeMonitoring"
+      }
+    ],
+    "apply": [
+      {
+        "type": "powershell",
+        "command": "$data = $env:SPLURE_APEX_DATA; if (!$data) { $data = \"$env:ProgramData\\SplureOSApex\\Data\" }; $minsudo = \"$data\\Tools\\MinSudo.exe\"; $script = \"$data\\Scripts\\enable-defender.ps1\"; foreach ($f in $minsudo, $script) { if (!(Test-Path $f)) { throw \"Missing $f\" } }; $result = Join-Path $env:TEMP ('splure-defender-' + [guid]::NewGuid().ToString('N') + '.txt'); Start-Process $minsudo -ArgumentList \"--TrustedInstaller --NoLogo powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `\"$script`\" -ResultFile `\"$result`\"\" -WindowStyle Hidden; $t = 300; while (!(Test-Path $result) -and $t -gt 0) { Start-Sleep -Seconds 1; $t-- }; if (!(Test-Path $result)) { throw 'Timed out. See C:\\ProgramData\\AME\\Logs\\DefenderON.log' }; $r = (Get-Content $result -Raw).Trim(); Remove-Item $result -Force -ErrorAction SilentlyContinue; if ($r -ne 'OK') { throw $r }; 'Defender is back on. Restart to finish.'"
+      }
+    ],
+    "revert": [
+      {
+        "type": "powershell",
+        "command": "$data = $env:SPLURE_APEX_DATA; if (!$data) { $data = \"$env:ProgramData\\SplureOSApex\\Data\" }; $minsudo = \"$data\\Tools\\MinSudo.exe\"; $script = \"$data\\Scripts\\disable-defender.ps1\"; foreach ($f in $minsudo, $script) { if (!(Test-Path $f)) { throw \"Missing $f\" } }; $result = Join-Path $env:TEMP ('splure-defender-' + [guid]::NewGuid().ToString('N') + '.txt'); Start-Process $minsudo -ArgumentList \"--TrustedInstaller --NoLogo powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `\"$script`\" -ResultFile `\"$result`\"\" -WindowStyle Hidden; $t = 300; while (!(Test-Path $result) -and $t -gt 0) { Start-Sleep -Seconds 1; $t-- }; if (!(Test-Path $result)) { throw 'Timed out. See C:\\ProgramData\\AME\\Logs\\DefenderOFF.log' }; $r = (Get-Content $result -Raw).Trim(); Remove-Item $result -Force -ErrorAction SilentlyContinue; if ($r -ne 'OK') { throw $r }; 'Defender is off. Restart to finish.'"
+      }
+    ]
+  },
+  {
+    "id": "copilot-off",
+    "name": "Remove Copilot",
+    "description": "Turns Copilot off by policy and removes the Copilot app.",
+    "category": "Debloat",
+    "group": "AI",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "powershell",
+        "command": "Get-AppxPackage -AllUsers -Name '*Microsoft.Copilot*' | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "name": "TurnOffWindowsCopilot"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "recall-off",
+    "name": "Disable Recall & AI data analysis",
+    "description": "Blocks Recall snapshots on Copilot+ PCs.",
+    "category": "Debloat",
+    "group": "AI",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis"
+      },
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "name": "DisableAIDataAnalysis"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "widgets-off",
+    "name": "Disable Widgets",
+    "description": "Removes the Widgets board and the weather/news button from the taskbar.",
+    "category": "Debloat",
+    "group": "Taskbar",
+    "default": true,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "name": "AllowNewsAndInterests",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "name": "AllowNewsAndInterests",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "name": "AllowNewsAndInterests"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "chat-icon-off",
+    "name": "Remove the Chat / Teams button",
+    "description": "Removes the Chat button from the Windows 11 taskbar.",
+    "category": "Debloat",
+    "group": "Taskbar",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat",
+        "name": "ChatIcon",
+        "kind": "DWord",
+        "value": 3
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat",
+        "name": "ChatIcon",
+        "kind": "DWord",
+        "value": 3
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat",
+        "name": "ChatIcon"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "edge-remove",
+    "name": "Remove Microsoft Edge",
+    "description": "Uninstalls Edge, unpins it from the taskbar and Start, and stops Windows Update putting it back. WebView2 is kept so apps that need it keep working. Off reinstalls Edge with winget.",
+    "category": "Debloat",
+    "group": "Microsoft apps",
+    "default": false,
+    "warning": "Make sure another browser is installed first (Apps page).",
+    "detect": [
+      {
+        "type": "fileMissing",
+        "path": "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\EdgeUpdate",
+        "name": "DoNotUpdateToEdgeWithChromium",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "powershell",
+        "command": "Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force; $setup = Get-ChildItem \"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\*\\Installer\\setup.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1; if ($setup) { $stub = \"$env:SystemRoot\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\"; New-Item $stub -ItemType Directory -Force | Out-Null; New-Item \"$stub\\MicrosoftEdge.exe\" -ItemType File -Force | Out-Null; Start-Process $setup.FullName -ArgumentList '--uninstall --system-level --force-uninstall --verbose-logging' -Wait }"
+      },
+      {
+        "type": "powershell",
+        "command": "if (Test-Path \"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\") { exit 0 }\n$ErrorActionPreference = 'SilentlyContinue'\n$edge = 'Microsoft Edge( \\(\\d+\\))?\\.lnk|Microsoft\\.MicrosoftEdge|\\\\Edge\\\\Application\\\\msedge\\.exe'\nfunction Test-EdgeBytes([byte[]]$b) {\n  $odd = if ($b.Length -gt 1) { [Text.Encoding]::Unicode.GetString($b, 1, $b.Length - 1) } else { '' }\n  ([Text.Encoding]::GetEncoding(28591).GetString($b) -match $edge) -or ([Text.Encoding]::Unicode.GetString($b) -match $edge) -or ($odd -match $edge)\n}\n# Taskband values are a run of [marker byte 0 (Favorites only)] [length] [data] entries; Favorites ends with 0xFF.\n# Returns the entries, or nothing when the value doesn't look exactly like that.\nfunction Read-Pins([byte[]]$b, [bool]$marked) {\n  $list = New-Object System.Collections.ArrayList\n  $end = if ($marked) { $b.Length - 1 } else { $b.Length }\n  if ($marked -and ($b.Length -lt 1 -or $b[$end] -ne 255)) { return }\n  $i = 0\n  while ($i -lt $end) {\n    $head = if ($marked) { 5 } else { 4 }\n    if ($i + $head -gt $end -or ($marked -and $b[$i] -ne 0)) { return }\n    $n = [BitConverter]::ToInt32($b, $i + $head - 4)\n    if ($n -le 0 -or $n -gt $end - $i - $head) { return }\n    $e = New-Object byte[] ($head + $n)\n    [Array]::Copy($b, $i, $e, 0, $e.Length)\n    [void]$list.Add($e)\n    $i += $e.Length\n  }\n  , $list\n}\nfunction Join-Pins($pins, [bool]$marked) {\n  $m = New-Object IO.MemoryStream\n  foreach ($e in $pins) { $m.Write($e, 0, $e.Length) }\n  if ($marked) { $m.WriteByte(255) }\n  , $m.ToArray()\n}\nfunction Remove-EdgePins([byte[]]$fav, [byte[]]$res) {\n  $pins = Read-Pins $fav $true\n  if ($null -eq $pins) { return }\n  $keep = @(0..($pins.Count - 1) | Where-Object { $pins.Count -and -not (Test-EdgeBytes $pins[$_]) })\n  if ($keep.Count -eq $pins.Count) { return }\n  $links = if ($res) { Read-Pins $res $false }\n  $newRes = $null\n  if ($links -and $links.Count -eq $pins.Count) { $newRes = Join-Pins @($keep | ForEach-Object { , $links[$_] }) $false }\n  @{ Fav = (Join-Pins @($keep | ForEach-Object { , $pins[$_] }) $true); Res = $newRes }\n}\n$shell = New-Object -ComObject WScript.Shell\nfunction Remove-EdgeLinks([string]$dir, [bool]$deep) {\n  if (-not $dir -or -not (Test-Path -LiteralPath $dir)) { return }\n  Get-ChildItem -LiteralPath $dir -Filter '*.lnk' -Force -Recurse:$deep | ForEach-Object {\n    $target = if ($shell) { $shell.CreateShortcut($_.FullName).TargetPath }\n    if ($_.Name -match '^Microsoft Edge( \\(\\d+\\))?\\.lnk$' -or $target -like '*\\Edge\\Application\\msedge.exe') { Remove-Item -LiteralPath $_.FullName -Force }\n  }\n}\nRemove-EdgeLinks \"$env:PUBLIC\\Desktop\" $false\nRemove-EdgeLinks \"$env:ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\" $true\n$profiles = @(\"$env:SystemDrive\\Users\\Default\")\n$profiles += Get-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList' | Where-Object { $_.PSChildName -match '^S-1-(5-21|12-1)-' } | ForEach-Object { $_.GetValue('ProfileImagePath') }\nforeach ($p in $profiles) {\n  if (-not $p) { continue }\n  Remove-EdgeLinks \"$p\\Desktop\" $false\n  Remove-EdgeLinks \"$p\\AppData\\Roaming\\Microsoft\\Internet Explorer\\Quick Launch\" $true\n  Remove-EdgeLinks \"$p\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\" $true\n}\nforeach ($h in Get-ChildItem 'Registry::HKEY_USERS' | Where-Object { $_.PSChildName -match '^S-1-(5-21|12-1)-[\\d-]+$' }) {\n  $base = \"Registry::HKEY_USERS\\$($h.PSChildName)\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\"\n  Remove-EdgeLinks (Get-ItemProperty \"$base\\Shell Folders\").Desktop $false\n  $band = Get-ItemProperty \"$base\\Taskband\"\n  if (-not $band.Favorites) { continue }\n  $new = Remove-EdgePins $band.Favorites $band.FavoritesResolve\n  if (-not $new) { continue }\n  Set-ItemProperty \"$base\\Taskband\" -Name Favorites -Value ([byte[]]$new.Fav) -Type Binary\n  if ($null -ne $new.Res) { Set-ItemProperty \"$base\\Taskband\" -Name FavoritesResolve -Value ([byte[]]$new.Res) -Type Binary }\n  else { Remove-ItemProperty \"$base\\Taskband\" -Name FavoritesResolve }\n}\nexit 0"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Microsoft\\EdgeUpdate",
+        "name": "DoNotUpdateToEdgeWithChromium"
+      },
+      {
+        "type": "powershell",
+        "command": "$stub = \"$env:SystemRoot\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\\MicrosoftEdge.exe\"; if ((Test-Path $stub) -and (Get-Item $stub).Length -eq 0) { Remove-Item $stub -Force }; winget install --id Microsoft.Edge -e --silent --force --scope machine --accept-package-agreements --accept-source-agreements | Out-Null; if (-not (Test-Path \"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\")) { winget install --id Microsoft.Edge -e --silent --force --accept-package-agreements --accept-source-agreements | Out-Null }"
+      }
+    ],
+    "restartExplorer": true,
+    "requiresRestart": true
+  },
+  {
+    "id": "onedrive-remove",
+    "name": "Remove OneDrive",
+    "description": "Uninstalls OneDrive and blocks file sync. Off reinstalls it with winget.",
+    "category": "Debloat",
+    "group": "Microsoft apps",
+    "default": false,
+    "warning": "Files that only live in OneDrive (cloud-only) won't be on this PC after removal. Make sure they're downloaded first.",
+    "detect": [
+      {
+        "type": "fileMissing",
+        "path": "%LOCALAPPDATA%\\Microsoft\\OneDrive\\OneDrive.exe"
+      },
+      {
+        "type": "fileMissing",
+        "path": "%ProgramFiles%\\Microsoft OneDrive\\OneDrive.exe"
+      }
+    ],
+    "apply": [
+      {
+        "type": "powershell",
+        "command": "Stop-Process -Name OneDrive -Force -ErrorAction SilentlyContinue; $s = @(\"$env:SystemRoot\\System32\\OneDriveSetup.exe\", \"$env:SystemRoot\\SysWOW64\\OneDriveSetup.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1; if ($s) { Start-Process $s -ArgumentList '/uninstall' -Wait } else { winget uninstall --id Microsoft.OneDrive -e --silent --accept-source-agreements | Out-Null }"
+      },
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+        "name": "DisableFileSyncNGSC",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+        "name": "DisableFileSyncNGSC"
+      },
+      {
+        "type": "powershell",
+        "command": "$s = @(\"$env:SystemRoot\\System32\\OneDriveSetup.exe\", \"$env:SystemRoot\\SysWOW64\\OneDriveSetup.exe\") | Where-Object { Test-Path $_ } | Select-Object -First 1; if ($s) { Start-Process $s -ArgumentList '/allusers', '/silent' -Wait } else { winget install --id Microsoft.OneDrive -e --silent --scope machine --accept-package-agreements --accept-source-agreements | Out-Null }"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "store-bloat-remove",
+    "name": "Remove preinstalled Store apps",
+    "description": "Clipchamp, News, Weather, Get Help, Tips, Solitaire, People, To Do, Power Automate, Teams (personal), Feedback Hub, Office hub, Maps and Cortana. Xbox apps are kept. One-way: reinstall from the Store if you need one back.",
+    "category": "Debloat",
+    "group": "Microsoft apps",
+    "default": false,
+    "canRevert": false,
+    "detect": [
+      {
+        "type": "powershell",
+        "command": "$apps = 'Clipchamp.Clipchamp','Microsoft.BingNews','Microsoft.BingWeather','Microsoft.GetHelp','Microsoft.Getstarted','Microsoft.MicrosoftSolitaireCollection','Microsoft.People','Microsoft.Todos','Microsoft.PowerAutomateDesktop','MicrosoftTeams','MSTeams','Microsoft.WindowsFeedbackHub','Microsoft.MicrosoftOfficeHub','Microsoft.WindowsMaps','Microsoft.549981C3F5F10'; $left = @(Get-AppxPackage | Where-Object { $apps -contains $_.Name }) + @(Get-AppxProvisionedPackage -Online | Where-Object { $apps -contains $_.DisplayName }); [bool]($left.Count -eq 0)"
+      }
+    ],
+    "apply": [
+      {
+        "type": "powershell",
+        "command": "$apps = 'Clipchamp.Clipchamp','Microsoft.BingNews','Microsoft.BingWeather','Microsoft.GetHelp','Microsoft.Getstarted','Microsoft.MicrosoftSolitaireCollection','Microsoft.People','Microsoft.Todos','Microsoft.PowerAutomateDesktop','MicrosoftTeams','MSTeams','Microsoft.WindowsFeedbackHub','Microsoft.MicrosoftOfficeHub','Microsoft.WindowsMaps','Microsoft.549981C3F5F10'; Get-AppxProvisionedPackage -Online | Where-Object { $apps -contains $_.DisplayName } | ForEach-Object { try { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -AllUsers -ErrorAction Stop | Out-Null } catch { try { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction Stop | Out-Null } catch { } } }; Get-AppxPackage -AllUsers | Where-Object { $apps -contains $_.Name } | ForEach-Object { $full = $_.PackageFullName; try { Remove-AppxPackage -Package $full -AllUsers -ErrorAction Stop } catch { try { Remove-AppxPackage -Package $full -ErrorAction Stop } catch { } } }; Get-AppxPackage | Where-Object { $apps -contains $_.Name } | ForEach-Object { try { Remove-AppxPackage -Package $_.PackageFullName -ErrorAction Stop } catch { } }"
+      }
+    ],
+    "revert": [],
+    "requiresRestart": true
+  },
+  {
+    "id": "consumer-features-off",
+    "name": "Block consumer features",
+    "description": "Stops Windows from installing promoted apps and Start menu tiles on its own.",
+    "category": "Debloat",
+    "group": "Microsoft apps",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "name": "DisableWindowsConsumerFeatures",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "name": "DisableWindowsConsumerFeatures",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "name": "DisableWindowsConsumerFeatures"
+      }
+    ],
+    "requiresRestart": true
+  },
+  {
+    "id": "cortana-off",
+    "name": "Disable Cortana",
+    "description": "Turns off the Cortana assistant where it still exists.",
+    "category": "Debloat",
+    "group": "Microsoft apps",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "name": "AllowCortana",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "name": "AllowCortana",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "name": "AllowCortana"
+      }
+    ]
+  },
+  {
+    "id": "dark-mode",
+    "name": "Dark mode",
+    "description": "Dark theme for apps and Windows.",
+    "category": "Customization",
+    "group": "Theme",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "AppsUseLightTheme",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "SystemUsesLightTheme",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "AppsUseLightTheme",
+        "kind": "DWord",
+        "value": 0
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "SystemUsesLightTheme",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "AppsUseLightTheme",
+        "kind": "DWord",
+        "value": 1
+      },
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "SystemUsesLightTheme",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "transparency-off",
+    "name": "Disable transparency effects",
+    "description": "Solid taskbar and Start menu. Slightly lighter on the GPU.",
+    "category": "Customization",
+    "group": "Theme",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "EnableTransparency",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "EnableTransparency",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "name": "EnableTransparency",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "taskbar-center",
+    "name": "Center taskbar icons",
+    "description": "Off puts the icons on the left like Windows 10.",
+    "category": "Customization",
+    "group": "Taskbar",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarAl",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarAl",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "TaskbarAl",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "taskbar-search-hidden",
+    "name": "Hide taskbar search box",
+    "description": "Off shows the search icon again.",
+    "category": "Customization",
+    "group": "Taskbar",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "name": "SearchboxTaskbarMode",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "name": "SearchboxTaskbarMode",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "name": "SearchboxTaskbarMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "taskbar-end-task",
+    "name": "\"End task\" in taskbar right-click",
+    "description": "Kill a frozen app straight from the taskbar (Windows 11 23H2+).",
+    "category": "Customization",
+    "group": "Taskbar",
+    "default": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "name": "TaskbarEndTask",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "name": "TaskbarEndTask",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "name": "TaskbarEndTask",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "clock-seconds",
+    "name": "Show seconds in the taskbar clock",
+    "description": "Adds seconds to the system tray clock.",
+    "category": "Customization",
+    "group": "Taskbar",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "ShowSecondsInSystemClock",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "ShowSecondsInSystemClock",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "ShowSecondsInSystemClock",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "desktop-icons-hidden",
+    "name": "Hide desktop icons",
+    "description": "Clean desktop. Files are still in your Desktop folder.",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideIcons",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideIcons",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideIcons",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "classic-context-menu",
+    "name": "Classic right-click menu",
+    "description": "Full Windows 10 style context menu, no \"Show more options\".",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": true,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registryKeyExists",
+        "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+        "name": "",
+        "kind": "String",
+        "value": ""
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDeleteKey",
+        "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
+      }
+    ]
+  },
+  {
+    "id": "show-file-extensions",
+    "name": "Show file extensions",
+    "description": "See .exe, .txt and so on in Explorer.",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": true,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideFileExt",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideFileExt",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "HideFileExt",
+        "kind": "DWord",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "show-hidden-files",
+    "name": "Show hidden files",
+    "description": "Shows hidden files and folders like AppData.",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "Hidden",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "Hidden",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "Hidden",
+        "kind": "DWord",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "explorer-this-pc",
+    "name": "Open Explorer on This PC",
+    "description": "File Explorer starts at This PC, not Home.",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "LaunchTo",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "LaunchTo",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "LaunchTo",
+        "kind": "DWord",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "explorer-compact",
+    "name": "Compact Explorer spacing",
+    "description": "Tighter rows in File Explorer lists.",
+    "category": "Customization",
+    "group": "Desktop & Explorer",
+    "default": false,
+    "restartExplorer": true,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "UseCompactMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "UseCompactMode",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "name": "UseCompactMode",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "long-paths-on",
+    "name": "Allow long file paths",
+    "description": "Lifts the 260 character path limit for apps that support it.",
+    "category": "Tweaks",
+    "group": "System",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "LongPathsEnabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "LongPathsEnabled",
+        "kind": "DWord",
+        "value": 1
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "name": "LongPathsEnabled",
+        "kind": "DWord",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "startup-delay-off",
+    "name": "Remove the startup app delay",
+    "description": "Apps that start with Windows launch right away instead of after a delay.",
+    "category": "Tweaks",
+    "group": "System",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "name": "StartupDelayInMSec",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "name": "StartupDelayInMSec",
+        "kind": "DWord",
+        "value": 0
+      }
+    ],
+    "revert": [
+      {
+        "type": "registryDelete",
+        "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "name": "StartupDelayInMSec"
+      }
+    ]
+  },
+  {
+    "id": "menu-delay-off",
+    "name": "Instant menus",
+    "description": "Menus open without the default 400 ms wait.",
+    "category": "Tweaks",
+    "group": "System",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Desktop",
+        "name": "MenuShowDelay",
+        "kind": "String",
+        "value": "0"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Desktop",
+        "name": "MenuShowDelay",
+        "kind": "String",
+        "value": "0"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKCU\\Control Panel\\Desktop",
+        "name": "MenuShowDelay",
+        "kind": "String",
+        "value": "400"
+      }
+    ]
+  },
+  {
+    "id": "fast-shutdown",
+    "name": "Faster shutdown",
+    "description": "Windows waits 2 seconds, not 5, for services to stop on shutdown.",
+    "category": "Tweaks",
+    "group": "System",
+    "default": false,
+    "detect": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control",
+        "name": "WaitToKillServiceTimeout",
+        "kind": "String",
+        "value": "2000"
+      }
+    ],
+    "apply": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control",
+        "name": "WaitToKillServiceTimeout",
+        "kind": "String",
+        "value": "2000"
+      }
+    ],
+    "revert": [
+      {
+        "type": "registry",
+        "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control",
+        "name": "WaitToKillServiceTimeout",
+        "kind": "String",
+        "value": "5000"
+      }
+    ]
+  }
+]

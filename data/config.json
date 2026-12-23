@@ -1,0 +1,10 @@
+{
+  "brandName": "Splure",
+  "updateRepo": "splure/Splure-OS-Apex",
+  "website": "https://splure.cc",
+  "github": "https://github.com/splure/Splure-OS-Apex",
+  "donate": "https://splure.cc/donate",
+  "discord": "https://splure.cc/discord",
+  "discordClientId": "1578858163950714950",
+  "discordRpc": false
+}

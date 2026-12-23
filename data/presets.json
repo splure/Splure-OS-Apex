@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Gaming",
+    "ids": [
+      "power-ultimate",
+      "disable-hibernation",
+      "priority-separation",
+      "mouse-accel-off",
+      "network-throttling",
+      "game-dvr-off",
+      "sysmain-off",
+      "background-apps-off"
+    ]
+  },
+  {
+    "name": "Privacy",
+    "ids": [
+      "telemetry-off",
+      "advertising-id-off",
+      "bing-search-off",
+      "copilot-off",
+      "recall-off"
+    ]
+  },
+  {
+    "name": "Minimal",
+    "ids": [
+      "widgets-off",
+      "taskbar-search-hidden",
+      "transparency-off",
+      "classic-context-menu",
+      "show-file-extensions",
+      "dark-mode"
+    ]
+  },
+  {
+    "name": "Apex debloat",
+    "ids": [
+      "activity-history-off",
+      "feedback-prompts-off",
+      "tailored-experiences-off",
+      "ceip-off",
+      "suggested-content-off",
+      "consumer-features-off",
+      "delivery-optimization-off",
+      "chat-icon-off",
+      "widgets-off",
+      "cortana-off"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "name": "Splure OS (example)",
+  "version": "0.1",
+  "supported_builds": [19045, 22631, 26100],
+  "requirements": ["Administrator"],
+  "stages": [
+    {
+      "name": "Privacy",
+      "steps": [
+        { "type": "registry", "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "AllowTelemetry", "kind": "DWord", "value": 0 },
+        { "type": "registry", "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "name": "Enabled", "kind": "DWord", "value": 0 }
+      ]
+    },
+    {
+      "name": "Performance",
+      "steps": [
+        { "type": "cmd", "command": "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 99999999-9999-9999-9999-999999999999 >nul 2>&1 & powercfg -setactive 99999999-9999-9999-9999-999999999999" }
+      ]
+    },
+    {
+      "name": "Your scripts",
+      "steps": [
+        { "type": "powershell", "command": "if (Test-Path \"$env:APEX_PLAYBOOK\\scripts\\post.ps1\") { & \"$env:APEX_PLAYBOOK\\scripts\\post.ps1\" }" }
+      ]
+    }
+  ]
+}

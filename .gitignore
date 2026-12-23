@@ -1,0 +1,7 @@
+target/
+.vs/
+/_old_draft/
+/HANDOFF.md
+.env
+.env.*
+!.env.example
